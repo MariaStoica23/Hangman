@@ -1,0 +1,21 @@
+﻿<Application x:Class="Hangman.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Hangman"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Style/ChalkStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Style/GameMenuStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Style/AlphabetStyle.xaml"/>
+                <ResourceDictionary Source="/Resources/Style/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Style/ScrollBarStyle.xaml"/>
+                <ResourceDictionary Source="/Resources/Style/ListBoxStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Style/DataGridStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+    </Application.Resources>
+</Application>

@@ -1,0 +1,272 @@
+﻿<UserControl x:Class="Hangman.Views.GameView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Hangman.Views"
+             xmlns:converter="clr-namespace:Hangman.Converters"
+             xmlns:it="http://schemas.microsoft.com/xaml/behaviors"
+             mc:Ignorable="d" d:DesignHeight="1080" d:DesignWidth="1920" Focusable="True">
+
+    <UserControl.Resources>
+        <converter:NullToVisibilityConverter x:Key="NullToVis" />
+        <converter:ComparisonToBooleanConverter x:Key="CompareToBool" />
+    </UserControl.Resources>
+
+    <UserControl.InputBindings>
+        <KeyBinding Key="N" Modifiers="Ctrl" Command="{Binding NewGameCommand}"/>
+        <KeyBinding Key="O" Modifiers="Ctrl" Command="{Binding OpenGameCommand}"/>
+        <KeyBinding Key="S" Modifiers="Ctrl" Command="{Binding SaveGameCommand}"/>
+        <KeyBinding Key="T" Modifiers="Ctrl" Command="{Binding StatisticsCommand}"/>
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}"/>
+    </UserControl.InputBindings>
+
+    
+    <it:Interaction.Triggers>
+        <it:EventTrigger EventName="Loaded">
+            <it:InvokeCommandAction Command="{Binding HandleKeyPressCommand}" />
+        </it:EventTrigger>
+
+        <it:EventTrigger EventName="KeyDown">
+            <it:InvokeCommandAction Command="{Binding HandleKeyPressCommand}" 
+                               PassEventArgsToCommand="True" />
+        </it:EventTrigger>
+    </it:Interaction.Triggers>
+
+
+    <Grid FocusManager.FocusedElement="{Binding RelativeSource={RelativeSource Self}}">
+        <Image Source="/Resources/Images/Backgrounds/GameViewBackground.jpg" Stretch="Fill"/>
+
+        <Grid Margin="50">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Menu Grid.Row="0" 
+                  Style="{StaticResource TransparentMenuStyle}" 
+                  Margin="20,-45,0,0" 
+                  HorizontalAlignment="Left">
+
+                <MenuItem Header="FILE" Style="{StaticResource GameWoodMenuItemStyle}">
+                    <MenuItem Header="NEW GAME" Command="{Binding NewGameCommand}" InputGestureText="Ctrl+N" Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+                    <MenuItem Header="OPEN GAME" Command="{Binding OpenGameCommand}" InputGestureText="Ctrl+O" Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+                    <MenuItem Header="SAVE" Command="{Binding SaveGameCommand}" InputGestureText="Ctrl+S" Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+                    <MenuItem Header="STATISTICS" Command="{Binding StatisticsCommand}" InputGestureText="Ctrl+T" Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+                    <MenuItem Header="CANCEL" Command="{Binding CancelCommand}" InputGestureText="Esc" Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+                </MenuItem>
+
+                <MenuItem Header="CATEGORIES" Style="{StaticResource GameWoodMenuItemStyle}">
+                    <MenuItem Header="ALL" 
+                              IsCheckable="True"
+                              IsChecked="{Binding CategoryName, Converter={StaticResource CompareToBool}, ConverterParameter=All, Mode=OneWay}"
+                              Command="{Binding SelectCategoryCommand}" 
+                              CommandParameter="All"
+                              Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+
+                    <MenuItem Header="HOBBIES" 
+                              IsCheckable="True"
+                              IsChecked="{Binding CategoryName, Converter={StaticResource CompareToBool}, ConverterParameter=Hobbies, Mode=OneWay}"
+                              Command="{Binding SelectCategoryCommand}" 
+                              CommandParameter="Hobbies"
+                              Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+
+                    <MenuItem Header="MAGIC" 
+                              IsCheckable="True"
+                              IsChecked="{Binding CategoryName, Converter={StaticResource CompareToBool}, ConverterParameter=Magic, Mode=OneWay}"
+                              Command="{Binding SelectCategoryCommand}" 
+                              CommandParameter="Magic"
+                              Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+
+                    <MenuItem Header="MUSEUM" 
+                              IsCheckable="True"
+                              IsChecked="{Binding CategoryName, Converter={StaticResource CompareToBool}, ConverterParameter=Museum, Mode=OneWay}"
+                              Command="{Binding SelectCategoryCommand}" 
+                              CommandParameter="Museum"
+                              Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+
+                    <MenuItem Header="OFFICE" 
+                              IsCheckable="True"
+                              IsChecked="{Binding CategoryName, Converter={StaticResource CompareToBool}, ConverterParameter=Office, Mode=OneWay}"
+                              Command="{Binding SelectCategoryCommand}" 
+                              CommandParameter="Office"
+                              Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+
+                    <MenuItem Header="SPACE" 
+                              IsCheckable="True"
+                              IsChecked="{Binding CategoryName, Converter={StaticResource CompareToBool}, ConverterParameter=Space, Mode=OneWay}"
+                              Command="{Binding SelectCategoryCommand}" 
+                              CommandParameter="Space"
+                              Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+
+                    <MenuItem Header="TRAVEL" 
+                              IsCheckable="True"
+                              IsChecked="{Binding CategoryName, Converter={StaticResource CompareToBool}, ConverterParameter=Travel, Mode=OneWay}"
+                              Command="{Binding SelectCategoryCommand}" 
+                              CommandParameter="Travel"
+                              Style="{StaticResource GameWoodMenuItemStyle}" FontSize="20"/>
+                </MenuItem>
+
+                <MenuItem Header="HELP" Style="{StaticResource GameWoodMenuItemStyle}">
+                    <MenuItem Header="ABOUT" 
+                              Command="{Binding AboutCommand}"
+                              Style="{StaticResource GameWoodMenuItemStyle}" 
+                              FontSize="20"/>
+                </MenuItem>
+            </Menu>
+
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding Game.MaskedWord}" 
+                          HorizontalAlignment="Center" 
+                          VerticalAlignment="Center" 
+                          Margin="0,40,0,30">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="8">
+                            <TextBlock Text="{Binding}" 
+                                       FontSize="140" 
+                                       Foreground="White" 
+                                       FontFamily="{StaticResource FibreFont}" 
+                                       HorizontalAlignment="Center"
+                                       TextAlignment="Center"/>
+
+                            <Rectangle Height="5" 
+                                       Fill="White" 
+                                       Width="60" 
+                                       Margin="0,5,0,0"
+                                       RadiusX="2" RadiusY="2"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Source="{Binding HangmanImagePath}" 
+                       MaxWidth="350" HorizontalAlignment="Center" Margin="80,0,0,0"/>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                    <ItemsControl ItemsSource="{Binding HeartsState}" HorizontalAlignment="Center" Margin="0,0,110,10">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Image Width="70" Margin="8">
+                                    <Image.Style>
+                                        <Style TargetType="Image">
+                                            <Setter Property="Source" Value="/Resources/Images/HeartFull.png"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding}" Value="False">
+                                                    <Setter Property="Source" Value="/Resources/Images/HeartBroken.png"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <ItemsControl ItemsSource="{Binding Alphabet}" Margin="0, 0, 90, 30">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel MaxWidth="550" HorizontalAlignment="Center"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Character}" 
+                                        Command="{Binding DataContext.GuessLetterCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding IsEnabled}"
+                                        Style="{StaticResource AlphabetLetterButtonStyle}" 
+                                        Margin="10,5"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="3" Margin="0,5,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="300" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Center" 
+                            VerticalAlignment="Center">
+
+                    <Image Source="{Binding CurrentUser.ProfileImagePath}"
+                           Width="80" Height="100" 
+                           Stretch="Uniform"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,10"/>
+
+                    <TextBlock Text="{Binding CurrentUser.Name}" 
+                               Style="{StaticResource ChalkTextStyle}" 
+                               FontSize="65" 
+                               VerticalAlignment="Center" 
+                               Margin="0,0,85,25"/>  
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,85,25">
+                        <TextBlock Text="LEVEL: " 
+                                   Style="{StaticResource ChalkTextStyle}" 
+                                   FontSize="65" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Game.CurrentLevel}" 
+                                   Style="{StaticResource ChalkTextStyle}" 
+                                   FontSize="65" VerticalAlignment="Center"/>
+                        <TextBlock Text="/3" 
+                                   Style="{StaticResource ChalkTextStyle}" 
+                                   FontSize="65" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,130,25">
+                        <TextBlock Text="TIMER: " 
+                                   Style="{StaticResource ChalkTextStyle}" 
+                                   FontSize="65" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding TimerDisplay}" 
+                                   Style="{StaticResource ChalkTextStyle}" 
+                                   FontSize="65" VerticalAlignment="Center"/>
+                        <TextBlock Text=" S" 
+                                   Style="{StaticResource ChalkTextStyle}" 
+                                   FontSize="65" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" 
+                           Text="{Binding CategoryName}" 
+                           HorizontalAlignment="Right" 
+                           VerticalAlignment="Center" 
+                           Foreground="#8f8706" 
+                           FontSize="24" 
+                           FontWeight="Bold"
+                           Margin="0,0,100,-10"/>
+            </Grid>
+        </Grid>
+
+
+        <Grid>
+            <local:GameStatusView 
+                DataContext="{Binding StatusOverlay}"
+                Visibility="{Binding DataContext.StatusOverlay, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource NullToVis}}"
+                Panel.ZIndex="100"/>
+        </Grid>
+    </Grid>
+</UserControl>

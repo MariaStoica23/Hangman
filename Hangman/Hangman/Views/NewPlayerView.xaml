@@ -1,0 +1,64 @@
+﻿<UserControl x:Class="Hangman.Views.NewPlayerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Hangman.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="1080" d:DesignWidth="1920">
+
+    <Grid Background="Black">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="1920" Height="1080">
+                <Grid.Background>
+                    <ImageBrush ImageSource="/Resources/Images/Backgrounds/NewPlayerViewBackground.jpg" Stretch="UniformToFill"/>
+                </Grid.Background>
+
+                <TextBox Text="{Binding PlayerName, UpdateSourceTrigger=PropertyChanged}"
+                         FontSize="55" FontFamily="Segoe Print" Foreground="White"
+                         Background="Transparent" BorderThickness="0"
+                         VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                         Margin="405,550,820,370" CaretBrush="White"/>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="430,0,0,225">
+                    <Button Content="CREATE" 
+                            Command="{Binding CreateCommand}"
+                            Style="{StaticResource ChalkButtonStyle}"
+                            FontSize="35" Foreground="#2D2D2D"
+                            Width="255" Height="70" Cursor="Hand"/>
+
+                    <Canvas Width="130" />
+                    <Button Content="CANCEL" 
+                            Command="{Binding CancelCommand}"
+                            Style="{StaticResource ChalkButtonStyle}"
+                            FontSize="35" Foreground="#2D2D2D"
+                            Width="255" Height="70" Cursor="Hand"/>
+                </StackPanel>
+
+                <Grid HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,150,300,-30" Width="450">
+                    <StackPanel>
+                        <Image Source="{Binding CurrentAvatarPath}" 
+                               Width="350" Height="350" Stretch="Uniform" Margin="0,0,0,10"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Command="{Binding PreviousAvatarCommand}" 
+                                    Style="{StaticResource ChalkSquareButtonStyle}"
+                                    Content="&lt;&lt;" 
+                                    Width="120" Height="80"
+                                    Cursor="Hand"/>
+
+                            <Canvas Width="40"/>
+
+                            <Button Command="{Binding NextAvatarCommand}" 
+                                    Style="{StaticResource ChalkSquareButtonStyle}"
+                                    Content="&gt;&gt;" 
+                                    Width="120" Height="80"
+                                    Cursor="Hand"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+            </Grid>
+        </Viewbox>
+    </Grid>
+</UserControl>

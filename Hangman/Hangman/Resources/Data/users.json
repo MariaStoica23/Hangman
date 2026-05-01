@@ -1,0 +1,26 @@
+﻿[
+  {
+    "Name": "Vlad",
+    "ProfileImagePath": "/Resources/Images/Avatars/avatar01.png"
+  },
+  {
+    "Name": "Bianca",
+    "ProfileImagePath": "/Resources/Images/Avatars/avatar02.png"
+  },
+  {
+    "Name": "Iustin",
+    "ProfileImagePath": "/Resources/Images/Avatars/avatar03.png"
+  },
+  {
+    "Name": "Ramona",
+    "ProfileImagePath": "/Resources/Images/Avatars/avatar04.png"
+  },
+  {
+    "Name": "Raluca",
+    "ProfileImagePath": "/Resources/Images/Avatars/avatar05.png"
+  },
+  {
+    "Name": "Felix",
+    "ProfileImagePath": "/Resources/Images/Avatars/avatar06.png"
+  }
+]

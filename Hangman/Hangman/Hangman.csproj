@@ -1,0 +1,138 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\Data\users.json" />
+    <None Remove="Resources\Fonts\fibre-font.otf" />
+    <None Remove="Resources\Fonts\Hitchcut-Regular.ttf" />
+    <None Remove="Resources\Images\Avatars\avatar01.png" />
+    <None Remove="Resources\Images\Avatars\avatar02.png" />
+    <None Remove="Resources\Images\Avatars\avatar03.png" />
+    <None Remove="Resources\Images\Avatars\avatar04.png" />
+    <None Remove="Resources\Images\Avatars\avatar05.png" />
+    <None Remove="Resources\Images\Avatars\avatar06.png" />
+    <None Remove="Resources\Images\Avatars\avatar07.png" />
+    <None Remove="Resources\Images\Avatars\avatar08.png" />
+    <None Remove="Resources\Images\Avatars\avatar09.png" />
+    <None Remove="Resources\Images\Avatars\avatar10.png" />
+    <None Remove="Resources\Images\Avatars\avatar11.png" />
+    <None Remove="Resources\Images\Avatars\avatar12.png" />
+    <None Remove="Resources\Images\Backgrounds\CategoryViewBackground.jpg" />
+    <None Remove="Resources\Images\Backgrounds\GameStatusViewBackground.jpg" />
+    <None Remove="Resources\Images\Backgrounds\GameViewBackground.jpg" />
+    <None Remove="Resources\Images\Backgrounds\HomeViewBackground.jpg" />
+    <None Remove="Resources\Images\Backgrounds\NewPlayerViewBackground.jpg" />
+    <None Remove="Resources\Images\Backgrounds\ResumeGameViewBackground.jpg" />
+    <None Remove="Resources\Images\Backgrounds\StartViewBackground.jpg" />
+    <None Remove="Resources\Images\Backgrounds\StartWindowBackground.jpg" />
+    <None Remove="Resources\Images\Backgrounds\StatisticsViewBackground.jpg" />
+    <None Remove="Resources\Images\Hangman\stage0.png" />
+    <None Remove="Resources\Images\Hangman\stage1.png" />
+    <None Remove="Resources\Images\Hangman\stage2.png" />
+    <None Remove="Resources\Images\Hangman\stage3.png" />
+    <None Remove="Resources\Images\Hangman\stage4.png" />
+    <None Remove="Resources\Images\Hangman\stage5.png" />
+    <None Remove="Resources\Images\Hangman\stage6.png" />
+    <None Remove="Resources\Images\HeartBroken.png" />
+    <None Remove="Resources\Images\HeartFull.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Data\users.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.142" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Fonts\fibre-font.otf" />
+    <Resource Include="Resources\Fonts\Hitchcut-Regular.ttf" />
+    <Resource Include="Resources\Images\Avatars\avatar01.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar02.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar03.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar04.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar05.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar06.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar07.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar08.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar09.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar10.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar11.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Avatars\avatar12.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Backgrounds\CategoryViewBackground.jpg" />
+    <Resource Include="Resources\Images\Backgrounds\GameStatusViewBackground.jpg" />
+    <Resource Include="Resources\Images\Backgrounds\GameViewBackground.jpg" />
+    <Resource Include="Resources\Images\Backgrounds\HomeViewBackground.jpg" />
+    <Resource Include="Resources\Images\Backgrounds\NewPlayerViewBackground.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Resources\Images\Backgrounds\ResumeGameViewBackground.jpg" />
+    <Resource Include="Resources\Images\Backgrounds\StartViewBackground.jpg" />
+    <Resource Include="Resources\Images\Backgrounds\StatisticsViewBackground.jpg" />
+    <Resource Include="Resources\Images\Hangman\stage0.png" />
+    <Resource Include="Resources\Images\Hangman\stage1.png" />
+    <Resource Include="Resources\Images\Hangman\stage2.png" />
+    <Resource Include="Resources\Images\Hangman\stage3.png" />
+    <Resource Include="Resources\Images\Hangman\stage4.png" />
+    <Resource Include="Resources\Images\Hangman\stage5.png" />
+    <Resource Include="Resources\Images\Hangman\stage6.png" />
+    <Resource Include="Resources\Images\HeartBroken.png" />
+    <Resource Include="Resources\Images\HeartFull.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Resources\Data\Words\hobbies.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Data\Words\magic.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Data\Words\museum.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Data\Words\office.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Data\Words\space.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Resources\Data\Words\travel.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
